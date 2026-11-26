@@ -1,0 +1,51 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.coverage
+.DS_Store
+Thumbs.db
+
+# Biometric reference images and attendance records are private data.
+known_images/*
+!known_images/README.md
+data/*
+!data/.gitkeep
+Models/*
+!Models/README.md
+
+# Logs and temporary workbook files
+*.log
+*.tmp
+~$*.xlsx
+
+# Security and local environment
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Python environments and cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Node dependencies
+node_modules/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Allow FaceNet model through Git LFS
+!Models/facenet (1).onnx
