@@ -15,7 +15,7 @@ class Settings:
     attendance_file: Path = PROJECT_ROOT / "data" / "attendance.xlsx"
     face_prototxt: Path = PROJECT_ROOT / "Models" / "deploy.prototxt"
     face_detector_weights: Path = PROJECT_ROOT / "Models" / "res10_300x300_ssd_iter_140000.caffemodel"
-    facenet_onnx: Path = PROJECT_ROOT / "Models" / "facenet.onnx"
+    facenet_onnx: Path = PROJECT_ROOT / "Models" / "facenet (1).onnx"
 
     detection_confidence: float = 0.45
     recognition_distance_threshold: float = 1.10
