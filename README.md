@@ -21,7 +21,7 @@ A local camera-based attendance application using OpenCV SSD face detection, Fac
 - The three model files described in [`Models/README.md`](Models/README.md)
 - Consented reference face images in `known_images/`
 
-The uploaded archive did not contain the model weights or reference images. The source code and model-independent tests are ready, but real face recognition cannot run until those assets are supplied.
+The repository tracks the FaceNet ONNX file through Git LFS. The two Caffe face-detector files and consented reference images are not included. The application cannot run end to end until those missing assets are supplied and the ONNX binary has been retrieved with Git LFS.
 
 ## Setup (Windows PowerShell)
 
@@ -34,7 +34,8 @@ pip install -r requirements.txt
 
 ## Add required assets
 
-- Put detector and ONNX files into `Models/`.
+- Retrieve the tracked ONNX model with `git lfs install` followed by `git lfs pull`.
+- Supply the two Caffe detector files (`deploy.prototxt` and `res10_300x300_ssd_iter_140000.caffemodel`) in `Models/` from a trusted source.
 - Put one consented reference image per identity into `known_images/`, such as `known_images/Alex.jpg`.
 - Ensure the ONNX preprocessing contract matches the configured defaults or update `src/config.py`.
 
@@ -91,7 +92,7 @@ These tests cover bounding-box clipping, embedding matching, unknown rejection, 
 │   ├── camera.py
 │   └── ui.py
 ├── tests/
-├── Models/             # model files intentionally not committed
+├── Models/             # FaceNet ONNX is tracked with Git LFS; Caffe detector files are external
 ├── known_images/       # private biometric images intentionally not committed
 ├── data/               # attendance workbook intentionally not committed
 └── legacy/             # exact original scripts
