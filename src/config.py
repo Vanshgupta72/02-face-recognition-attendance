@@ -1,3 +1,4 @@
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -31,14 +32,18 @@ class Settings:
     frame_interval_ms: int = 30
 
     def validate(self):
-        if not 0.0 < self.detection_confidence <= 1.0:
-            raise ValueError("detection_confidence must be in (0, 1].")
-        if self.recognition_distance_threshold <= 0:
-            raise ValueError("recognition_distance_threshold must be positive.")
+        if not math.isfinite(self.detection_confidence) or not 0.0 < self.detection_confidence <= 1.0:
+            raise ValueError("detection_confidence must be finite and in (0, 1].")
+        if not math.isfinite(self.recognition_distance_threshold) or self.recognition_distance_threshold <= 0:
+            raise ValueError("recognition_distance_threshold must be finite and positive.")
         if self.embedding_width <= 0 or self.embedding_height <= 0:
             raise ValueError("Embedding dimensions must be positive.")
         if self.embedding_color_order not in {"BGR", "RGB"}:
             raise ValueError("embedding_color_order must be BGR or RGB.")
         if self.embedding_normalization not in {"zero_one", "minus_one_one"}:
             raise ValueError("embedding_normalization must be zero_one or minus_one_one.")
+        if self.camera_index < 0:
+            raise ValueError("camera_index must be non-negative.")
+        if self.camera_width <= 0 or self.camera_height <= 0:
+            raise ValueError("Camera dimensions must be positive.")
         return self
