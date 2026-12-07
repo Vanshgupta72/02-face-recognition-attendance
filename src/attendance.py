@@ -11,11 +11,16 @@ COLUMNS = ["Name", "Timestamp"]
 
 
 class AttendanceStore:
-    """Excel-backed attendance with same-day duplicate prevention."""
+    """Excel-backed attendance with an in-process cache and same-day duplicate prevention.
+
+    The application is the workbook's single writer while running. External edits made
+    during a session are picked up after restarting the application.
+    """
 
     def __init__(self, file_path: str | Path):
         self.file_path = Path(file_path)
         self._lock = threading.Lock()
+        self._frame_cache: pd.DataFrame | None = None
 
     def _read(self) -> pd.DataFrame:
         if not self.file_path.exists():
@@ -36,6 +41,11 @@ class AttendanceStore:
         frame["Timestamp"] = frame["Timestamp"].fillna("").astype(str)
         return frame
 
+    def _get_frame(self) -> pd.DataFrame:
+        if self._frame_cache is None:
+            self._frame_cache = self._read()
+        return self._frame_cache
+
     def mark_attendance(self, name: str, now: datetime | None = None) -> bool:
         name = str(name).strip()
         if not name or name.casefold() == "unknown":
@@ -46,7 +56,7 @@ class AttendanceStore:
         timestamp = now.strftime("%Y-%m-%d %H:%M:%S")
 
         with self._lock:
-            frame = self._read()
+            frame = self._get_frame()
             same_person_today = (
                 frame["Name"].str.casefold().eq(name.casefold())
                 & frame["Timestamp"].str.startswith(today)
@@ -67,8 +77,11 @@ class AttendanceStore:
             finally:
                 if temp_path.exists():
                     temp_path.unlink(missing_ok=True)
+
+            # Update memory only after the atomic workbook replacement succeeds.
+            self._frame_cache = updated
             return True
 
     def read_attendance(self) -> pd.DataFrame:
         with self._lock:
-            return self._read()
+            return self._get_frame().copy()
