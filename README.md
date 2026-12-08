@@ -16,6 +16,22 @@ A local camera-based attendance application using OpenCV SSD face detection, Fac
 - Camera/model initialization occurs only when the app is launched, not when modules are imported.
 - Centralized project-relative paths and configurable camera/threshold settings.
 
+## Recognition workflow
+
+```mermaid
+flowchart TD
+    A[Webcam frame] --> B[OpenCV face detection]
+    B --> C[Highest-confidence face selection]
+    C --> D[Face crop and ONNX embedding]
+    D --> E[Embedding validation and matching]
+    E --> F{Known identity within threshold?}
+    F -- Yes --> G[Record same-day attendance once]
+    F -- No --> H[Keep identity unknown]
+    G --> I[Atomic Excel workbook update]
+```
+
+This diagram describes the intended local processing flow. Running it end to end still requires the external detector files, the actual ONNX model binary from Git LFS, consented reference images, and a webcam.
+
 ## Requirements
 
 - Python 3.10+
