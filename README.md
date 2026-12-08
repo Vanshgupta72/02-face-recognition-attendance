@@ -1,5 +1,7 @@
 # Face Recognition Attendance System
 
+[![CI](https://github.com/Vanshgupta72/02-face-recognition-attendance/actions/workflows/ci.yml/badge.svg)](https://github.com/Vanshgupta72/02-face-recognition-attendance/actions/workflows/ci.yml)
+
 A local camera-based attendance application using OpenCV SSD face detection, FaceNet-compatible ONNX embeddings, and Excel attendance records. The original CustomTkinter desktop interface has been refactored to use a shared recognition service.
 
 ## Features
